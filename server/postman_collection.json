@@ -1,0 +1,956 @@
+{
+  "info": {
+    "name": "InformatikaKu API",
+    "description": "Complete API Test Collection untuk Platform Pembelajaran Informatika",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "📌 Environment Setup",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/health",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "health"]
+            },
+            "description": "Cek apakah API server sudah running"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "🔐 Authentication",
+      "item": [
+        {
+          "name": "Register - Student Baru",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"namaLengkap\": \"Ahmad Reza\",\n  \"email\": \"ahmad@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "auth", "register"]
+            },
+            "description": "Mendaftarkan user baru sebagai student"
+          },
+          "response": []
+        },
+        {
+          "name": "Register - Email Sudah Terdaftar (Error)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"namaLengkap\": \"Duplicate User\",\n  \"email\": \"admin@informatika.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "auth", "register"]
+            },
+            "description": "Test error handling saat email sudah terdaftar"
+          },
+          "response": []
+        },
+        {
+          "name": "Login - Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.environment.set('ADMIN_TOKEN', jsonData.token);",
+                  "  console.log('Admin Token Saved:', jsonData.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@informatika.com\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/login",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "auth", "login"]
+            },
+            "description": "Login sebagai admin dan menyimpan token"
+          },
+          "response": []
+        },
+        {
+          "name": "Login - Student",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.environment.set('STUDENT_TOKEN', jsonData.token);",
+                  "  pm.environment.set('STUDENT_ID', jsonData.user.id);",
+                  "  console.log('Student Token Saved:', jsonData.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"budi@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/login",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "auth", "login"]
+            },
+            "description": "Login sebagai student dan menyimpan token"
+          },
+          "response": []
+        },
+        {
+          "name": "Login - Invalid Credentials (Error)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@informatika.com\",\n  \"password\": \"wrongpassword\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/login",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "auth", "login"]
+            },
+            "description": "Test error handling saat password salah"
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Token - Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/verify",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "auth", "verify"]
+            },
+            "description": "Verifikasi token admin masih valid"
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Token - Invalid (Error)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer invalid_token_xxx"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/verify",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "auth", "verify"]
+            },
+            "description": "Test error handling saat token tidak valid"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "👥 Users Management",
+      "item": [
+        {
+          "name": "Get All Users (Admin Only)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/users",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "users"]
+            },
+            "description": "Ambil daftar semua user (hanya admin)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Users - No Auth (Error)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/users",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "users"]
+            },
+            "description": "Test error saat tidak ada token"
+          },
+          "response": []
+        },
+        {
+          "name": "Get User by ID - Own Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{STUDENT_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/users/{{STUDENT_ID}}",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "users", "{{STUDENT_ID}}"]
+            },
+            "description": "Student bisa melihat profile sendiri"
+          },
+          "response": []
+        },
+        {
+          "name": "Get User by ID - Other User (Error)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{STUDENT_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/users/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "users", "1"]
+            },
+            "description": "Student tidak bisa melihat profile user lain"
+          },
+          "response": []
+        },
+        {
+          "name": "Get User by ID - Admin Can View All",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/users/2",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "users", "2"]
+            },
+            "description": "Admin bisa melihat profile user manapun"
+          },
+          "response": []
+        },
+        {
+          "name": "Update User Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{STUDENT_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"namaLengkap\": \"Budi Santoso Updated\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/users/{{STUDENT_ID}}",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "users", "{{STUDENT_ID}}"]
+            },
+            "description": "Update nama pengguna"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete User (Admin Only)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/users/999",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "users", "999"]
+            },
+            "description": "Hapus user (hanya admin, ID tidak ditemukan = error)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "📚 Materials (Materi)",
+      "item": [
+        {
+          "name": "Get All Materials",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/materials",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "materials"]
+            },
+            "description": "Ambil semua materi pembelajaran"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Material by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/materials/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "materials", "1"]
+            },
+            "description": "Ambil detail materi berdasarkan ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Material - Not Found (Error)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/materials/999",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "materials", "999"]
+            },
+            "description": "Test error saat materi tidak ditemukan"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Material (Admin Only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"CSS Dasar\",\n  \"topic\": \"Web Development\",\n  \"desc\": \"Pelajari CSS untuk styling halaman web\",\n  \"content\": \"CSS adalah bahasa yang digunakan untuk styling HTML...\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/materials",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "materials"]
+            },
+            "description": "Buat materi pembelajaran baru (hanya admin)"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Material - Student Forbidden (Error)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{STUDENT_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Material\",\n  \"topic\": \"Test\",\n  \"desc\": \"This should fail\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/materials",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "materials"]
+            },
+            "description": "Student tidak bisa membuat materi"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Material (Admin Only)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"HTML & CSS Dasar\",\n  \"topic\": \"Web Development\",\n  \"desc\": \"Pelajari HTML dan CSS untuk membuat halaman web\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/materials/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "materials", "1"]
+            },
+            "description": "Update materi yang sudah ada"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Material (Admin Only)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/materials/3",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "materials", "3"]
+            },
+            "description": "Hapus materi pembelajaran"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "📝 Quizzes (Kuis)",
+      "item": [
+        {
+          "name": "Get All Quizzes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/quizzes",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "quizzes"]
+            },
+            "description": "Ambil semua quiz yang tersedia"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Quiz by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/quizzes/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "quizzes", "1"]
+            },
+            "description": "Ambil detail quiz beserta soal-soalnya"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Quiz - Not Found (Error)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/quizzes/999",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "quizzes", "999"]
+            },
+            "description": "Test error saat quiz tidak ditemukan"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Quiz (Admin Only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Quiz JavaScript Dasar\",\n  \"materialId\": 4,\n  \"duration\": 30,\n  \"questions\": [\n    {\n      \"id\": 1,\n      \"question\": \"Apa output dari console.log(2+2)?\",\n      \"options\": [\"2\", \"4\", \"22\", \"undefined\"],\n      \"correctAnswer\": \"4\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/quizzes",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "quizzes"]
+            },
+            "description": "Buat quiz baru (hanya admin)"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Quiz - Missing Fields (Error)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Incomplete Quiz\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/quizzes",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "quizzes"]
+            },
+            "description": "Test error saat field wajib kurang"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Quiz (Admin Only)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Quiz Pengenalan Informatika - Updated\",\n  \"duration\": 20\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/quizzes/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "quizzes", "1"]
+            },
+            "description": "Update quiz yang sudah ada"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Quiz (Admin Only)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/quizzes/2",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "quizzes", "2"]
+            },
+            "description": "Hapus quiz dari sistem"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "📊 Scores (Nilai Quiz)",
+      "item": [
+        {
+          "name": "Get All Scores (Admin Only)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/scores",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "scores"]
+            },
+            "description": "Ambil semua score dari semua user (hanya admin)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get User Scores",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{STUDENT_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/scores/user/{{STUDENT_ID}}",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "scores", "user", "{{STUDENT_ID}}"]
+            },
+            "description": "Ambil score user tertentu (hanya user sendiri atau admin)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Score by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{STUDENT_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/scores/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "scores", "1"]
+            },
+            "description": "Ambil detail score spesifik"
+          },
+          "response": []
+        },
+        {
+          "name": "Submit Quiz Result",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{STUDENT_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quizId\": 1,\n  \"score\": 95,\n  \"totalQuestions\": 10,\n  \"answeredQuestions\": 10\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/scores",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "scores"]
+            },
+            "description": "Submit hasil quiz yang telah dikerjakan"
+          },
+          "response": []
+        },
+        {
+          "name": "Submit Quiz - Low Score",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{STUDENT_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quizId\": 2,\n  \"score\": 45,\n  \"totalQuestions\": 10,\n  \"answeredQuestions\": 8\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/scores",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "scores"]
+            },
+            "description": "Submit score dengan nilai rendah"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Score (Admin Only)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"score\": 88\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/scores/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "scores", "1"]
+            },
+            "description": "Update score user (admin bisa ubah nilai)"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Score (Admin Only)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/scores/2",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "scores", "2"]
+            },
+            "description": "Hapus record score tertentu"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Progress Belajar",
+      "item": [
+        {
+          "name": "Get My Progress",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{STUDENT_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/progress/me",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "progress", "me"]
+            },
+            "description": "Ambil progress belajar user yang sedang login"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Material Progress",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{STUDENT_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"progress\": 100\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/progress/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "progress", "1"]
+            },
+            "description": "Update progress materi berdasarkan ID materi"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "🔒 Error Handling Tests",
+      "item": [
+        {
+          "name": "No Authorization Header (Error)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/users",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "users"]
+            },
+            "description": "Test akses endpoint yang memerlukan auth tanpa token"
+          },
+          "response": []
+        },
+        {
+          "name": "Malformed Bearer Token (Error)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "InvalidFormatToken"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/users",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "users"]
+            },
+            "description": "Test dengan format token yang salah"
+          },
+          "response": []
+        },
+        {
+          "name": "Student Tries to Access Admin Only (Error)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{STUDENT_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/users",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "users"]
+            },
+            "description": "Test student akses endpoint yang hanya untuk admin"
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Endpoint (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/invalid-endpoint",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "invalid-endpoint"]
+            },
+            "description": "Test akses endpoint yang tidak ada"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "ADMIN_TOKEN",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "STUDENT_TOKEN",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "STUDENT_ID",
+      "value": "2",
+      "type": "string"
+    }
+  ]
+}

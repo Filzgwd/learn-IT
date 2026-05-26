@@ -1,0 +1,204 @@
+/* Alur Pembelajaran Styles */
+.learning-flow-page{
+  background:#f5f8ff;
+  color:#111827;
+  font-family:"Segoe UI", Arial, sans-serif;
+}
+
+.learning-flow-page .dashboard-container{
+  display:flex;
+  min-height:100vh;
+  background:transparent;
+}
+
+.learning-flow-page .main-content{
+  flex:1;
+  min-height:100vh;
+  padding:20px;
+  overflow:hidden;
+  background:transparent;
+}
+
+.learning-flow-page .topbar{
+  margin:0 0 25px;
+  padding:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  background:transparent;
+  border-radius:0;
+  box-shadow:none;
+  border:none;
+}
+
+.learning-flow-page .topbar h1{
+  margin:0;
+  color:#111827;
+  font-size:30px;
+  line-height:1.08;
+  font-weight:600;
+}
+
+.learning-flow-page .sidebar{
+  width:220px !important;
+  min-height:100vh;
+  padding:16px 12px !important;
+}
+
+.learning-flow-page .topbar h1{
+  font-size:30px !important;
+  font-weight:600 !important;
+}
+
+.learning-flow-page .topbar p{
+  margin:10px 0 0;
+  color:#6b7280;
+  font-size:13px;
+  line-height:1.7;
+  max-width:520px;
+}
+
+.learning-flow-page .search-box{
+  width:100%;
+  max-width:420px;
+  height:46px;
+  padding:0 16px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  border:1px solid #d1d5db;
+  border-radius:16px;
+  background:#ffffff;
+  box-shadow:none;
+}
+
+.learning-flow-page .search-box i{
+  font-size:16px;
+  color:#9ca3af;
+}
+
+.learning-flow-page .search-box input{
+  flex:1;
+  border:none;
+  outline:none;
+  background:transparent;
+  font-size:14px;
+  color:#1f2937;
+}
+
+.learning-flow-page .search-box input::placeholder{
+  color:#9ca3af;
+}
+
+.learning-flow-page .materi-grid{
+  width:100%;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+  gap:20px;
+  align-items:stretch;
+}
+
+.learning-flow-page #learningPathList{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+  gap:20px;
+}
+
+.learning-flow-page .learning-path-card,
+.learning-flow-page #learningPathList .learning-path-card{
+  width:100%;
+  min-height:auto;
+  padding:0;
+  border:none;
+  border-radius:16px;
+  background:#ffffff;
+  box-shadow:0 12px 30px rgba(15,23,42,.06);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  transition:transform .3s ease, box-shadow .3s ease;
+  text-decoration:none;
+  color:inherit;
+}
+
+.learning-flow-page .learning-path-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 20px 42px rgba(15,23,42,.11);
+}
+
+.learning-flow-page .learning-path-card h3,
+.learning-flow-page .learning-path-card p{
+  text-decoration:none;
+}
+
+.learning-flow-page #learningPathList .materi-image{
+  width:100%;
+  height:150px;
+  object-fit:cover;
+  border-radius:16px 16px 0 0;
+}
+
+.learning-flow-page .path-card-body{
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  flex:1;
+}
+
+.learning-flow-page .path-card-body h3{
+  margin:0;
+  color:#111827;
+  font-size:20px;
+  line-height:1.2;
+}
+
+.learning-flow-page .path-card-body p{
+  margin:0;
+  color:#6b7280;
+  font-size:14px;
+  line-height:1.75;
+}
+
+.learning-flow-page .materi-empty{
+  max-width:655px;
+  font-size:14px;
+  color:#475569;
+}
+
+@media(max-width:1024px){
+  .learning-flow-page .materi-grid,
+  .learning-flow-page #learningPathList{
+    grid-template-columns:repeat(2, minmax(260px, 1fr));
+  }
+}
+
+@media(max-width:760px){
+  .learning-flow-page .main-content{
+    padding:24px 18px 24px;
+  }
+
+  .learning-flow-page .topbar{
+    flex-direction:column;
+    align-items:flex-start;
+    padding:22px 20px;
+  }
+
+  .learning-flow-page .search-box{
+    width:100%;
+    max-width:100%;
+  }
+}
+
+@media(max-width:560px){
+  .learning-flow-page .topbar h1{
+    font-size:28px;
+  }
+
+  .learning-flow-page .materi-grid,
+  .learning-flow-page #learningPathList{
+    grid-template-columns:1fr;
+  }
+}
